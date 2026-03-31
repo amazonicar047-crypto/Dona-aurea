@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sophi Doces | Fios de Nata Premium em Teresina</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --caramelo: #C68642;
+            --caramelo-dark: #A0652B;
+            --bege: #F5F5DC;
+            --creme: #FFFDF9;
+            --marrom-suave: #5D4037;
+            --texto: #333333;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --radius: 15px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--creme);
+            color: var(--texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--marrom-suave);
+        }
+
+        /* --- UTILITÁRIOS --- */
+        .container {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--caramelo);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(198, 134, 66, 0.4);
+            border: none;
+            width: 100%;
+            max-width: 300px;
+            margin: 10px auto;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            border-radius: var(--radius);
+        }
+
+        /* --- BOTÃO WHATSAPP FLUTUANTE --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.postimg.cc/R0LJ88cH/Whats-App-Image-2026-03-30-at-20-22-24-(2).jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .logo-hero {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        /* --- SOBRE --- */
+        .sobre {
+            background-color: white;
+            text-align: center;
+        }
+
+        .sobre img {
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .sobre h2 { margin-bottom: 15px; }
+
+        /* --- DIFERENCIAIS --- */
+        .diferenciais {
+            background-color: var(--bege);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .card i {
+            font-size: 2rem;
+            color: var(--caramelo);
+            margin-bottom: 15px;
+        }
+
+        /* --- GALERIA --- */
+        .galeria {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .galeria h2 { grid-column: span 2; text-align: center; margin-bottom: 20px; }
+
+        .galeria img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        /* --- CONEXÃO --- */
+        .conexao {
+            background-color: var(--marrom-suave);
+            color: white;
+            text-align: center;
+        }
+
+        .conexao h2 { color: white; margin-bottom: 20px; }
+        .conexao img { margin-bottom: 20px; }
+
+        /* --- DEPOIMENTOS --- */
+        .depoimentos {
+            background-color: white;
+            text-align: center;
+        }
+
+        .depoimento-card {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-left: 4px solid var(--caramelo);
+            background: #fff9f5;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .stars { color: #FFD700; margin-bottom: 10px; }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background-color: #f2f2f2;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .social-links a {
+            font-size: 24px;
+            color: var(--marrom-suave);
+            margin: 0 15px;
+            text-decoration: none;
+        }
+
+        .footer-dev {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-top: 30px;
+        }
+
+        /* --- MEDIA QUERIES (DESKTOP) --- */
+        @media (min-width: 768px) {
+            .diferenciais { grid-template-columns: repeat(3, 1fr); }
+            .galeria { grid-template-columns: repeat(4, 1fr); }
+            .galeria h2 { grid-column: span 4; }
+            .hero h1 { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Flutuante -->
+    <a href="https://api.whatsapp.com/send?phone=5586995750958&text=Olá%20vim%20pelo%20site" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- 1. Hero Section -->
+    <section class="hero">
+        <img src="https://i.postimg.cc/R07wmqzv/Whats_App_Image_2026_03_30_at_20_22_24.jpg" alt="Logo Sophi Doces" class="logo-hero">
+        <h1>Qualidade e sabor que adoçam o seu dia!</h1>
+        <p>Doces artesanais feitos com carinho, perfeitos para presentear ou se deliciar.</p>
+        <a href="https://api.whatsapp.com/send?phone=5586995750958&text=Olá%20vim%20pelo%20site" target="_blank" class="btn">FAZER PEDIDO</a>
+    </section>
+
+    <!-- 2. Sobre a Marca -->
+    <section class="container sobre">
+        <img src="https://i.postimg.cc/8PfJDsR5/Whats-App-Image-2026-03-30-at-20-22-24-(3).jpg" alt="Produção artesanal Sophi Doces">
+        <h2>Tradição e Afeto</h2>
+        <p>Na Sophi Doces, cada pote de Fios de Nata carrega uma história de dedicação. Nossa produção é 100% caseira, utilizando receitas que atravessam gerações para entregar um doce premium, de textura inigualável e sabor que abraça o coração.</p>
+    </section>
+
+    <!-- 3. Diferenciais -->
+    <section class="container diferenciais">
+        <div class="card">
+            <i class="fas fa-heart"></i>
+            <h3>100% Caseiro</h3>
+            <p>Sem conservantes, feito com amor de verdade.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-star"></i>
+            <h3>Ingredientes Select</h3>
+            <p>Apenas a nata mais fresca e pura do Piauí.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-gift"></i>
+            <h3>Presente Ideal</h3>
+            <p>Embalagens elegantes que encantam no primeiro olhar.</p>
+        </div>
+    </section>
+
+    <!-- 4. Galeria de Produtos -->
+    <section class="container galeria">
+        <h2>Nossas Delícias</h2>
+        <img src="https://i.postimg.cc/R0LJ88cH/Whats-App-Image-2026-03-30-at-20-22-24-(2).jpg" alt="Doce servido">
+        <img src="https://i.postimg.cc/8PfJDsR5/Whats-App-Image-2026-03-30-at-20-22-24-(3).jpg" alt="Estoque premium">
+        <img src="https://i.postimg.cc/7hW292Ss/Whats-App-Image-2026-03-30-at-20-22-24-(1).jpg" alt="Sacolinha presente">
+        <img src="https://i.postimg.cc/R07wmqzv/Whats_App_Image_2026_03_30_at_20_22_24.jpg" alt="Sophi Doces Detalhe">
+    </section>
+
+    <!-- 5. Seção de Conexão -->
+    <section class="container conexao">
+        <img src="https://i.postimg.cc/7hW292Ss/Whats-App-Image-2026-03-30-at-20-22-24-(1).jpg" alt="Embalagem para presente">
+        <h2>Surpreenda quem você ama com um doce que encanta no sabor e na apresentação.</h2>
+        <p>Nossos Fios de Nata são a escolha perfeita para momentos especiais.</p>
+    </section>
+
+    <!-- 6. Prova Social -->
+    <section class="container depoimentos">
+        <h2>O que dizem nossos clientes</h2>
+        <div class="depoimento-card">
+            <div class="stars">★★★★★</div>
+            <p>"O melhor Fio de Nata que já comi em Teresina! A embalagem é linda, ótima para presentear."</p>
+            <strong>- Maria Oliveira</strong>
+        </div>
+        <div class="depoimento-card">
+            <div class="stars">★★★★★</div>
+            <p>"Dá para sentir o gosto do carinho. É um doce leve, derrete na boca. Recomendo muito!"</p>
+            <strong>- Ricardo Souza</strong>
+        </div>
+        <div class="depoimento-card">
+            <div class="stars">★★★★★</div>
+            <p>"Sempre peço para eventos da família. Todos amam e sempre perguntam de onde é."</p>
+            <strong>- Ana Clara Silva</strong>
+        </div>
+    </section>
+
+    <!-- 7. Chamada Final -->
+    <section class="container" style="text-align: center;">
+        <h2>Garanta já o seu doce artesanal premium!</h2>
+        <p style="margin-bottom: 25px;">Levamos a doçura até você.</p>
+        <a href="https://api.whatsapp.com/send?phone=5586995750958&text=Olá%20vim%20pelo%20site" target="_blank" class="btn" style="background-color: #25d366; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);">
+            <i class="fab fa-whatsapp" style="margin-right: 10px;"></i> PEDIR AGORA
+        </a>
+    </section>
+
+    <!-- 8. Rodapé -->
+    <footer>
+        <h2 style="font-size: 1.5rem;">Sophi Doces</h2>
+        <p>Teresina - PI</p>
+        <div class="social-links" style="margin: 20px 0;">
+            <a href="https://api.whatsapp.com/send?phone=5586995750958&text=Olá%20vim%20pelo%20site" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/sophi_doces_the?igsh=OTNvenEwdDYxY3By" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="footer-dev">Site desenvolvido por Thássio</p>
+    </footer>
+
+    <script>
+        // Efeito suave de scroll e animação simples ao carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card, .depoimento-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease-out';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
